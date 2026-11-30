@@ -138,31 +138,31 @@ export const experience = [
   },
   {
     role: {
-      pt: 'Aprendiz de Dados e Tecnologia · Análise e BI',
-      en: 'Data & Technology Apprentice · Analytics & BI',
+      pt: 'Aprendiz · Análise de Dados e BI',
+      en: 'Apprentice · Data Analytics & BI',
     },
     period: { pt: 'Set 2023 a fev 2024', en: 'Sep 2023 to Feb 2024' },
     company: 'Banco Afinz',
     description: {
-      pt: 'Análise exploratória e construção de indicadores para Marketing e CRM.',
-      en: 'Exploratory analysis and KPI development for Marketing and CRM.',
+      pt: 'Atuação no time de Dados, com análises e construção de indicadores para diferentes áreas da companhia.',
+      en: 'Worked on the Data team, analyzing data and building indicators for teams across the company.',
     },
     bullets: {
       pt: [
         'Automação de processos com SQL e Power BI.',
-        'Segmentação de clientes e comunicação de insights a stakeholders.',
+        'Apoio às áreas da companhia com dados e indicadores para suas demandas.',
       ],
       en: [
         'Process automation with SQL and Power BI.',
-        'Customer segmentation and communication of insights to stakeholders.',
+        'Supported teams across the company with data and indicators for their needs.',
       ],
     },
-    tags: ['SQL', 'Power BI', 'Oracle', 'CRM'],
+    tags: ['SQL', 'Power BI', 'Oracle', 'KPIs'],
   },
   {
     role: {
-      pt: 'Aprendiz de Dados e Tecnologia · Engenharia de Dados',
-      en: 'Data & Technology Apprentice · Data Engineering',
+      pt: 'Aprendiz · Engenharia de Dados',
+      en: 'Apprentice · Data Engineering',
     },
     period: { pt: 'Mar 2023 a set 2023', en: 'Mar 2023 to Sep 2023' },
     company: 'Banco Afinz',
@@ -181,8 +181,8 @@ export const experience = [
   },
   {
     role: {
-      pt: 'Aprendiz de Dados e Tecnologia · Implantação e Pós-vendas',
-      en: 'Data & Technology Apprentice · Implementation & After-Sales',
+      pt: 'Aprendiz · Implantação e pós-vendas',
+      en: 'Apprentice · Implementation & after-sales',
     },
     period: { pt: 'Out 2022 a mar 2023', en: 'Oct 2022 to Mar 2023' },
     company: 'Banco Afinz',
