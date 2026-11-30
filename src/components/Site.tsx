@@ -350,7 +350,7 @@ export default function Site({
                 })}
               </div>
             </section>
-            <CaseStudies locale={locale} showIntro={false} />
+            <CaseStudies locale={locale} />
           </>
         )}
         {view === 'experience' && (
@@ -662,11 +662,11 @@ export default function Site({
   );
 }
 
-function CaseStudies({ locale, showIntro = true }: { locale: Locale; showIntro?: boolean }) {
+function CaseStudies({ locale }: { locale: Locale }) {
   const t = ui[locale];
   return (
     <section className="section container cases-section">
-      <SectionHead title={t.casesTitle} intro={showIntro ? t.casesIntro : undefined} />
+      <SectionHead title={t.casesTitle} />
       <div className="cases-grid">
         {cases.map((item) => (
           <article className="case-card glass" key={item.slug}>
