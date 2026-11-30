@@ -1,4 +1,7 @@
+import { existsSync } from 'node:fs';
 import { defineConfig } from '@playwright/test';
+
+const systemChromium = '/usr/bin/chromium';
 
 export default defineConfig({
   testDir: './tests',
@@ -13,6 +16,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:4175',
     browserName: 'chromium',
-    launchOptions: { executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] },
+    launchOptions: existsSync(systemChromium)
+      ? { executablePath: systemChromium, args: ['--no-sandbox'] }
+      : undefined,
   },
 });

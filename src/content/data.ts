@@ -1,4 +1,3 @@
-// Professional facts and links are kept here so portfolio updates do not require layout changes.
 export type Locale = 'pt' | 'en';
 export type Localized = { pt: string; en: string };
 export const tr = (value: Localized, locale: Locale) => value[locale];

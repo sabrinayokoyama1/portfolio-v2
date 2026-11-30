@@ -1,12 +1,12 @@
-# Sabrina Yokoyama | Portfolio V2
+# Portfólio | Sabrina Yokoyama
 
-Portfólio profissional bilíngue de Sabrina Yokoyama, Analista de Dados. Apresenta competências, trajetória no setor financeiro, três cases profissionais anonimizados, formação e dois projetos acadêmicos/pessoais. O tema padrão é escuro e o idioma padrão é português.
+Site pessoal em português e inglês, com experiências profissionais, cases anonimizados, formação e projetos. Publicado em [sabrina-yokoyama.vercel.app](https://sabrina-yokoyama.vercel.app/).
 
 ## Tecnologias
 
-Next.js (App Router), React, TypeScript, CSS com tokens de design, Framer Motion, Lucide React, Playwright, ESLint e Prettier. A aplicação usa rotas estáticas e não depende de APIs pagas, banco de dados, autenticação ou backend próprio. Imagens são servidas pelo componente `next/image`.
+Next.js, React, TypeScript, CSS, Framer Motion e Lucide React. As rotas são estáticas e as fotos usam `next/image`.
 
-## Começar
+## Rodar localmente
 
 É necessário Node.js 22 ou superior e npm.
 
@@ -15,14 +15,14 @@ npm install
 npm run dev
 ```
 
-Acesse `http://localhost:3000`. Para gerar e servir a versão de produção:
+Acesse `http://localhost:3000`. Para testar a versão de produção:
 
 ```bash
 npm run build
 npm run start
 ```
 
-Para validar:
+Para verificar o código:
 
 ```bash
 npm run lint
@@ -31,37 +31,25 @@ npm run build
 npm run test
 ```
 
-`npm run test` inicia o servidor de produção na porta 4175 e usa o Chromium instalado em `/usr/bin/chromium`. Em outro sistema, ajuste `executablePath` em `playwright.config.ts` ou instale o navegador com `npx playwright install chromium` e remova a configuração de caminho fixo.
+Os testes de interface usam Playwright e iniciam o servidor na porta 4175. Se o Chromium não estiver instalado, execute `npx playwright install chromium`.
 
-## Organização
+## Arquivos principais
 
-- `src/app/`: rotas, metadados, sitemap, robots e estilos globais.
-- `src/components/Site.tsx`: estrutura compartilhada e componentes das páginas.
-- `src/content/data.ts`: informações profissionais, cases, cursos, projetos, imagens e links externos.
-- `src/content/ui.ts`: textos de interface em português e inglês.
-- `src/content/seo.ts`: títulos, descrições, URLs canônicas e Open Graph.
-- `public/images/`: fotos de perfil e eventos.
-- `tests/portfolio.spec.ts`: navegação, alternância de tema e idioma, cards, links e responsividade.
+- `src/content/data.ts`: experiências, cases, formação, projetos e links.
+- `src/content/ui.ts`: textos da interface nos dois idiomas.
+- `src/content/seo.ts`: títulos e descrições das páginas.
+- `src/components/Site.tsx`: componentes das páginas.
+- `src/app/globals.css`: estilos e temas.
+- `public/images/`: fotos usadas no site.
 
 ## Atualizar o conteúdo
 
-Edite `src/content/data.ts` para alterar experiências, projetos, cursos ou cases. Cada item tem textos `pt` e `en`; complete ambos. Em cada projeto, `appUrl` aponta o card e o botão **Acessar projeto** para a aplicação web, enquanto `repo` aponta o botão **Acessar repositório** para o código no GitHub. As páginas são geradas a partir das listas, portanto um novo projeto ou curso aparece sem alterar o layout. Para um novo case, adicione um objeto a `cases` com um `slug` único; as rotas PT e EN são geradas automaticamente.
+Os itens de `data.ts` têm versões `pt` e `en`. Em projetos, `appUrl` leva à aplicação e `repo` ao código no GitHub. Os cartões de cursos levam à seção de certificações do LinkedIn. Para adicionar um case, use um `slug` único; as rotas nos dois idiomas são geradas a partir dele.
 
-Os links de contato e o endereço do LinkedIn estão no objeto `links` do mesmo arquivo. Os cursos levam à seção de certificados do LinkedIn, sem números ou URLs individuais inventados. O repositório de Indicadores Financeiros é `project_advanced_sql`; o link com sufixo `0` no briefing não existe.
+As fotos ficam em `public/images/`. Após trocar um arquivo, confira o caminho correspondente em `data.ts`.
 
-Para trocar uma foto, substitua o arquivo correspondente em `public/images/` e mantenha o caminho indicado em `data.ts`. As imagens originais enviadas foram preservadas fora do repositório, em `/workspace/backups/user-photos/`. Não adicione currículos, o PDF de especificação ou documentos internos ao repositório público.
+## Publicação
 
-Edite `src/content/ui.ts` para alterar textos da interface e `src/content/seo.ts` para metadados. Cores, bordas e sombras ficam nas variáveis `:root` e `:root[data-theme='light']` de `src/app/globals.css`.
+O branch `main` está conectado à Vercel. Cada push aciona uma nova implantação. Antes de publicar, rode o build e confira as páginas em português e inglês.
 
-## Publicar na Vercel
-
-1. Conecte o repositório `portfolio-v2` ao projeto Vercel existente que controla `sabrina-yokoyama.vercel.app`.
-2. Confirme que o framework detectado é **Next.js**, que a pasta raiz é o próprio repositório e que o comando de build é `npm run build`.
-3. Gere um deploy de preview e valide as rotas, imagens, contatos e alternâncias de tema e idioma.
-4. Promova a versão validada para produção, mantendo o domínio `sabrina-yokoyama.vercel.app` no projeto. Guarde o deployment anterior para rollback.
-
-A implantação deve ocorrer somente após os testes técnicos passarem. Os repositórios antigos de portfólio devem permanecer disponíveis até a confirmação do novo site em produção e de um backup recuperável.
-
-## Dados e privacidade
-
-Os cases usam descrições anonimizadas. Indicadores estimados e a projeção anual estão identificados. Nenhum dado de cliente, SQL proprietário, token, chave de API ou documento privado deve ser incluído no código público. O Cognitive AI é apresentado como protótipo; respostas por GPT dependem de uma chave e podem gerar custos.
+Os cases exibem dados anonimizados; estimativas e projeções estão identificadas no texto.

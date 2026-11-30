@@ -1,6 +1,5 @@
 import type { Locale } from './data';
 
-// All interface copy is translated here; official course and institution names remain unchanged.
 export const ui = {
   pt: {
     nav: ['Início', 'Experiências', 'Formação', 'Projetos'],
@@ -29,7 +28,6 @@ export const ui = {
     capabilitiesIntro: 'Análise, visualização e automação de dados.',
     explore: 'Explorar',
     experienceTitle: 'Experiência Profissional',
-    imageUnavailable: 'Imagem indisponível',
     trajectory: 'Trajetória profissional',
     casesTitle: 'Cases com dados anonimizados',
     exploreCase: 'Explorar case',
@@ -93,7 +91,6 @@ export const ui = {
     capabilitiesIntro: 'Data analysis, visualization and automation.',
     explore: 'Explore',
     experienceTitle: 'Professional Experience',
-    imageUnavailable: 'Image unavailable',
     trajectory: 'Professional journey',
     casesTitle: 'Case studies with anonymized data',
     exploreCase: 'Explore case study',

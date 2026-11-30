@@ -201,7 +201,7 @@ export default function Site({
             </span>
           </Link>
           <nav
-            className={menuOpen ? 'nav open' : 'nav'}
+            className="nav"
             aria-label={locale === 'pt' ? 'Navegação principal' : 'Main navigation'}
           >
             {paths.map((path, i) => (
