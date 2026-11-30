@@ -941,6 +941,7 @@ p {
   gap: 22px;
 }
 .project-card {
+  position: relative;
   min-height: 500px;
   border-radius: 20px;
   padding: 36px;
@@ -950,6 +951,19 @@ p {
   transition:
     transform 0.2s,
     border-color 0.2s;
+}
+.project-app-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: inherit;
+  border-radius: inherit;
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
 }
 .project-area {
   font-size: var(--font-label);
@@ -979,8 +993,13 @@ p {
 .project-note strong {
   color: var(--text);
 }
-.project-card > .button {
+.project-actions {
+  position: relative;
+  z-index: 2;
   margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .not-found {
   padding: 150px 0;

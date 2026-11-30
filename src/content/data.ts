@@ -471,6 +471,7 @@ export const projects = [
       en: 'Educational tutor using generative AI and RAG. A Socratic approach encourages critical thinking through contextual questions.',
     },
     tags: ['Python', 'Streamlit', 'RAG', 'TF-IDF', 'Scikit-learn', 'GPT', 'Jupyter Notebook'],
+    appUrl: 'https://the-cognitive-ai.streamlit.app/',
     repo: 'https://github.com/sabrinayokoyama1/cognitive-ai-v2',
     note: {
       pt: 'Protótipo. Respostas por GPT dependem de chave de API.',
@@ -486,6 +487,7 @@ export const projects = [
       en: 'Advanced SQL on a fictional banking dataset to build metrics, identify behavioral patterns and support decisions.',
     },
     tags: ['Advanced SQL', 'GitHub'],
+    appUrl: 'https://indicadores-financeiros-sy.streamlit.app/',
     repo: 'https://github.com/sabrinayokoyama1/project_advanced_sql',
     note: null,
     motto: null,
