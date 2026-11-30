@@ -528,6 +528,10 @@ p {
 }
 .projects-page .page-intro {
   border-bottom: 0;
+  padding-bottom: 0;
+}
+.projects-page .page-intro + .section {
+  padding-top: 35px;
 }
 .experience-page .moments-section {
   padding-top: 60px;
@@ -868,11 +872,15 @@ p {
   font: 400 var(--font-label) Poppins;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--metric-blue);
   background: var(--glow);
   border: 1px solid var(--border);
   border-radius: 30px;
   padding: 6px 11px;
+}
+:root[data-theme='light'] .status-pill {
+  background: #211536;
+  border-color: #211536;
 }
 .degree-card h3 {
   font-size: var(--font-subtitle);
@@ -909,6 +917,9 @@ p {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
+.course-top svg {
+  color: var(--metric-blue);
+}
 .course-card h3 {
   margin: 16px 0;
   font-size: var(--font-subtitle);
@@ -920,7 +931,9 @@ p {
   margin-top: 18px;
   color: var(--accent-strong);
   font-size: var(--font-label);
-  font-weight: 600;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .projects-grid {
   display: grid;
@@ -1123,11 +1136,32 @@ p {
   }
 }
 @media (max-width: 850px) {
+  :root {
+    --font-hero: 40.8px;
+    --font-title: 34px;
+    --font-section: 25.5px;
+    --font-subtitle: 18.7px;
+    --font-body: 15.3px;
+    --font-button: 14.45px;
+    --font-nav: 13.6px;
+    --font-label: 11.9px;
+  }
   .container {
     width: min(100% - 40px, 1440px);
   }
   .header-inner {
-    min-height: 77px;
+    min-height: 65px;
+  }
+  .brand-mark {
+    width: 37px;
+    height: 37px;
+  }
+  .brand-copy strong {
+    font-size: 13.6px;
+  }
+  .header-actions svg {
+    width: 15px;
+    height: 15px;
   }
   .nav {
     display: none;
@@ -1147,15 +1181,15 @@ p {
   }
   .mobile-menu.open {
     visibility: visible;
-    max-height: 440px;
+    max-height: 374px;
     border-top-width: 1px;
-    padding: 12px 20px 18px;
+    padding: 10px 17px 15px;
   }
   .mobile-menu nav {
     display: grid;
   }
   .mobile-nav-link {
-    padding: 13px 5px;
+    padding: 11px 4px;
     display: flex;
     justify-content: space-between;
     border-bottom: 1px solid var(--border);
@@ -1169,26 +1203,108 @@ p {
   }
   .hero {
     grid-template-columns: 1fr;
-    padding-top: 80px;
-    gap: 45px;
+    padding-top: 68px;
+    gap: 38px;
   }
   .hero-content {
     max-width: 720px;
   }
   .hero h1 {
-    font-size: 38px;
+    font-size: 32.3px;
   }
   .experience-page .page-intro h1 {
-    font-size: 38px;
+    font-size: 32.3px;
   }
   .hero-visual {
     justify-content: center;
+    order: -1;
+  }
+  .hero-content h1,
+  .hero-content .hero-role {
+    text-align: center;
   }
   .portrait-stack {
-    width: min(100%, 300px);
+    width: min(100%, 255px);
+  }
+  .hero-contact-icons {
+    gap: 10px;
+    margin-top: 15px;
+  }
+  .hero-contact-icons .icon-link {
+    width: 41px;
+    height: 41px;
+  }
+  .hero-contact-icons svg {
+    width: 17px;
+    height: 17px;
+  }
+  .button {
+    min-height: 42px;
+    padding: 9px 18px;
+    gap: 12px;
+  }
+  .hero .button-row .button {
+    min-height: 48px;
+  }
+  .hero-role {
+    margin-bottom: 22px;
+  }
+  .button-row {
+    gap: 10px;
+    margin-top: 31px;
+  }
+  .section-heading {
+    margin-bottom: 31px;
   }
   .section {
-    padding-block: 70px;
+    padding-block: 60px;
+  }
+  .skill-card {
+    min-height: 285px;
+    padding: 21px;
+  }
+  .skill-card h3 {
+    margin-top: 22px;
+  }
+  .tag {
+    padding: 4px 7px;
+  }
+  .case-card {
+    min-height: 438px;
+    padding: 24px;
+  }
+  .case-metric strong {
+    font-size: 49px;
+  }
+  .metric-display {
+    font-size: 68px;
+  }
+  .course-card {
+    min-height: 138px;
+    padding: 20px;
+  }
+  .project-card {
+    min-height: 425px;
+    padding: 31px;
+  }
+  .polaroid-image {
+    height: 146px;
+  }
+  .polaroid-body span {
+    font-size: 13.6px;
+  }
+  .footer-brand {
+    font-size: 15.3px;
+  }
+  .footer {
+    padding: 43px 0 19px;
+  }
+  .contact-band {
+    padding-block: 68px;
+  }
+  .floating-back-top {
+    width: 43px;
+    height: 43px;
   }
   .timeline-entry {
     grid-template-columns: 145px 1fr;
@@ -1201,7 +1317,11 @@ p {
     left: 157px;
   }
   .page-intro {
-    padding-top: 80px;
+    padding-top: 68px;
+    padding-bottom: 64px;
+  }
+  .projects-page .page-intro + .section {
+    padding-top: 30px;
   }
 }
 @media (max-width: 600px) {
@@ -1209,17 +1329,17 @@ p {
     width: min(100% - 32px, 1440px);
   }
   .header-inner {
-    gap: 8px;
-  }
-  .brand {
     gap: 7px;
   }
+  .brand {
+    gap: 6px;
+  }
   .brand-mark {
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
   }
   .brand-copy strong {
-    font-size: 14px;
+    font-size: 12px;
   }
   .header-actions .icon-link {
     width: 34px;
@@ -1228,21 +1348,21 @@ p {
     display: none;
   }
   .hero {
-    padding-top: 65px;
-    padding-bottom: 55px;
+    padding-top: 55px;
+    padding-bottom: 47px;
     min-height: 0;
   }
   .hero .button-row .button {
-    min-height: 52px;
-    padding-inline: 17px;
+    min-height: 44px;
+    padding-inline: 14px;
     font-size: var(--font-button);
   }
   .hero h1 {
-    font-size: 34px;
-    margin-bottom: 18px;
+    font-size: 29px;
+    margin-bottom: 15px;
   }
   .experience-page .page-intro h1 {
-    font-size: 34px;
+    font-size: 29px;
   }
   .hero-visual {
     margin-top: 0;
@@ -1251,7 +1371,7 @@ p {
     display: block;
   }
   .section-heading > p {
-    margin-top: 15px;
+    margin-top: 13px;
   }
   .skills-grid,
   .cases-grid,
@@ -1260,35 +1380,32 @@ p {
     grid-template-columns: 1fr;
   }
   .skill-card {
-    min-height: 290px;
+    min-height: 247px;
   }
   .moments-grid {
     width: 90%;
-    gap: 15px;
+    gap: 13px;
   }
   .polaroid-image {
-    height: 149px;
+    height: 127px;
   }
   .polaroid-body {
-    padding: 11px 4px 0;
+    padding: 9px 3px 0;
   }
   .polaroid-body strong {
     font-size: var(--font-subtitle);
   }
-  .polaroid-body span {
-    font-size: 16px;
-  }
   .page-intro {
-    padding-top: 70px;
-    padding-bottom: 55px;
+    padding-top: 60px;
+    padding-bottom: 47px;
   }
   .page-intro h1 {
     font-size: var(--font-title);
   }
   .timeline-entry {
     grid-template-columns: 1fr;
-    gap: 6px;
-    padding-left: 24px;
+    gap: 5px;
+    padding-left: 20px;
   }
   .timeline-period {
     text-align: left;
@@ -1303,46 +1420,46 @@ p {
     top: 3px;
   }
   .timeline-content {
-    padding: 22px;
+    padding: 19px;
   }
   .case-card {
     min-height: 0;
   }
   .degree-card {
     grid-template-columns: 1fr;
-    padding: 26px;
+    padding: 22px;
   }
   .detail-hero {
-    padding: 27px;
-    min-height: 240px;
+    padding: 23px;
+    min-height: 204px;
   }
   .detail-hero > svg {
     display: none;
   }
   .detail-columns {
     grid-template-columns: 1fr;
-    gap: 30px;
-    padding: 60px 0;
+    gap: 26px;
+    padding: 51px 0;
   }
   .impact-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .impact-card {
-    padding: 18px;
-    min-height: 155px;
+    padding: 15px;
+    min-height: 132px;
   }
   .impact-card strong {
-    font-size: 2.25rem;
+    font-size: 1.91rem;
   }
   .project-card {
     min-height: 0;
-    padding: 27px;
+    padding: 23px;
   }
   .contact-inner {
     display: block;
   }
   .contact-actions {
-    margin-top: 25px;
+    margin-top: 21px;
   }
   .footer-bottom {
     flex-wrap: wrap;
@@ -1373,17 +1490,14 @@ p {
   font-size: var(--font-label);
 }
 @media (max-width: 600px) {
-  .polaroid-body span {
-    font-size: 16px;
-  }
   .next-page-link {
     width: 100%;
   }
   .floating-back-top {
-    right: 16px;
-    bottom: 16px;
-    width: 46px;
-    height: 46px;
+    right: 14px;
+    bottom: 14px;
+    width: 39px;
+    height: 39px;
   }
 }
 
@@ -1406,8 +1520,8 @@ p {
     gap: 5px;
   }
   .brand-mark {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
   }
   .header-actions .icon-link {
     width: 32px;

@@ -298,7 +298,7 @@ export default function Site({
                       width={330}
                       height={330}
                       priority
-                      sizes="(max-width: 850px) 300px, 330px"
+                      sizes="(max-width: 850px) 255px, 330px"
                     />
                   </div>
                   <div className="hero-contact-icons">
