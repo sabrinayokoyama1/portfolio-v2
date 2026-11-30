@@ -531,6 +531,16 @@ export default function Site({
               <div className="projects-grid">
                 {projects.map((project, i) => (
                   <article className="project-card glass" key={project.title}>
+                    <a
+                      href={project.appUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-app-link"
+                      aria-hidden="true"
+                      tabIndex={-1}
+                    >
+                      <ExternalLink size={17} />
+                    </a>
                     <div className="project-header">
                       <span className="project-symbol">
                         {i === 0 ? (
@@ -550,15 +560,26 @@ export default function Site({
                         <strong>{t.projectNote}:</strong> {tr(project.note, locale)}
                       </p>
                     )}
-                    <a
-                      href={project.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="button secondary"
-                    >
-                      {t.repository}
-                      <Github size={17} />
-                    </a>
+                    <div className="project-actions">
+                      <a
+                        href={project.appUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="button primary"
+                      >
+                        {t.openProject}
+                        <ExternalLink size={17} />
+                      </a>
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="button secondary"
+                      >
+                        {t.repository}
+                        <Github size={17} />
+                      </a>
+                    </div>
                   </article>
                 ))}
               </div>

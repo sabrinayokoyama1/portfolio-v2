@@ -55,6 +55,38 @@ test('event cards show descriptions and case studies have contextualized metrics
 
 test('external project and certificate links point to verified destinations', async ({ page }) => {
   await page.goto('/projects');
+  await page.context().route('https://*.streamlit.app/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html', body: '<title>Application</title>' }),
+  );
+  for (const [index, title, url] of [
+    [0, 'Cognitive AI', 'https://the-cognitive-ai.streamlit.app/'],
+    [1, 'Indicadores Financeiros', 'https://indicadores-financeiros-sy.streamlit.app/'],
+  ] as const) {
+    const card = page.locator('.project-card').nth(index);
+    await expect(card.getByRole('heading', { name: title })).toBeVisible();
+    const cardLink = card.locator('.project-app-link');
+    const projectButton = card.getByRole('link', { name: 'Acessar projeto' });
+    await expect(cardLink).toHaveAttribute('href', url);
+    await expect(projectButton).toHaveAttribute('href', url);
+    const [cardPage] = await Promise.all([
+      page.waitForEvent('popup'),
+      cardLink.click({ position: { x: 30, y: 130 } }),
+    ]);
+    await expect(cardPage).toHaveURL(url);
+    await cardPage.close();
+    const [projectPage] = await Promise.all([page.waitForEvent('popup'), projectButton.click()]);
+    await expect(projectPage).toHaveURL(url);
+    await projectPage.close();
+  }
+  await page.context().route('https://github.com/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html', body: '<title>Repository</title>' }),
+  );
+  const [repoPage] = await Promise.all([
+    page.waitForEvent('popup'),
+    page.locator('.project-card').first().getByRole('link', { name: /Acessar repositório/ }).click(),
+  ]);
+  await expect(repoPage).toHaveURL('https://github.com/sabrinayokoyama1/cognitive-ai-v2');
+  await repoPage.close();
   await expect(page.getByRole('link', { name: /Acessar repositório/ }).first()).toHaveAttribute(
     'href',
     'https://github.com/sabrinayokoyama1/cognitive-ai-v2',

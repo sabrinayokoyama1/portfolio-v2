@@ -45,7 +45,7 @@ npm run test
 
 ## Atualizar o conteúdo
 
-Edite `src/content/data.ts` para alterar experiências, projetos, cursos ou cases. Cada item tem textos `pt` e `en`; complete ambos. As páginas são geradas a partir das listas, portanto um novo projeto ou curso aparece sem alterar o layout. Para um novo case, adicione um objeto a `cases` com um `slug` único; as rotas PT e EN são geradas automaticamente.
+Edite `src/content/data.ts` para alterar experiências, projetos, cursos ou cases. Cada item tem textos `pt` e `en`; complete ambos. Em cada projeto, `appUrl` aponta o card e o botão **Acessar projeto** para a aplicação web, enquanto `repo` aponta o botão **Acessar repositório** para o código no GitHub. As páginas são geradas a partir das listas, portanto um novo projeto ou curso aparece sem alterar o layout. Para um novo case, adicione um objeto a `cases` com um `slug` único; as rotas PT e EN são geradas automaticamente.
 
 Os links de contato e o endereço do LinkedIn estão no objeto `links` do mesmo arquivo. Os cursos levam à seção de certificados do LinkedIn, sem números ou URLs individuais inventados. O repositório de Indicadores Financeiros é `project_advanced_sql`; o link com sufixo `0` no briefing não existe.
 
