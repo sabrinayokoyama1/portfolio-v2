@@ -526,6 +526,9 @@ p {
 .experience-page .page-intro {
   border-bottom: 0;
 }
+.projects-page .page-intro {
+  border-bottom: 0;
+}
 .experience-page .moments-section {
   padding-top: 60px;
 }
@@ -847,6 +850,9 @@ p {
   gap: 27px;
   padding: 43px;
 }
+.academic-section h1 {
+  margin-bottom: 36px;
+}
 .degree-icon {
   color: var(--accent);
   width: 68px;
@@ -909,6 +915,12 @@ p {
 }
 .course-card .tags {
   margin-top: auto;
+}
+.course-link-label {
+  margin-top: 18px;
+  color: var(--accent-strong);
+  font-size: var(--font-label);
+  font-weight: 600;
 }
 .projects-grid {
   display: grid;

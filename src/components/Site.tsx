@@ -268,11 +268,7 @@ export default function Site({
           </nav>
         </div>
       </header>
-      <main
-        id="main"
-        className={view === 'experience' ? 'experience-page' : undefined}
-        key={`${locale}-${view}-${slug || ''}`}
-      >
+      <main id="main" className={`${view}-page`} key={`${locale}-${view}-${slug || ''}`}>
         {view === 'home' && (
           <>
             <section className="hero container">
@@ -488,9 +484,8 @@ export default function Site({
         )}
         {view === 'education' && (
           <>
-            <PageIntro title={t.educationTitle} intro={t.educationIntro} />
-            <section className="section container">
-              <SectionHead title={t.academic} />
+            <section className="section container academic-section">
+              <h1>{t.academic}</h1>
               <div className="degree-card glass">
                 <div className="degree-icon">
                   <GraduationCap size={34} strokeWidth={1.4} />
@@ -505,7 +500,7 @@ export default function Site({
               </div>
             </section>
             <section className="section container">
-              <SectionHead title={t.courses} intro={t.coursesIntro} />
+              <SectionHead title={t.courses} />
               <div className="courses-grid">
                 {courses.map((course) => (
                   <a
@@ -522,6 +517,7 @@ export default function Site({
                     </div>
                     <h3>{course.title}</h3>
                     <TagList tags={course.tags} />
+                    <span className="course-link-label">{t.viewCertificates}</span>
                   </a>
                 ))}
               </div>

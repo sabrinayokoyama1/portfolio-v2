@@ -46,17 +46,12 @@ export const ui = {
     confidentiality: 'Confidencialidade',
     confidentialityText:
       'Este case apresenta apenas uma descrição anonimizada. Nenhum dado de cliente, código proprietário ou detalhe interno é divulgado. Indicadores estimados e projeções estão identificados.',
-    educationTitle: 'Formação',
-    educationIntro: 'Graduação, cursos e certificações na área de dados.',
     academic: 'Formação acadêmica',
     inProgress: 'Em andamento',
     courses: 'Cursos e certificações',
-    coursesIntro:
-      'Uma seleção de cursos em dados, tecnologia e estratégia. Os cards levam ao perfil de certificados no LinkedIn.',
-    viewCertificates: 'Ver certificados no LinkedIn',
+    viewCertificates: 'Acesse a certificação no LinkedIn',
     projectsTitle: 'Projetos',
-    projectsIntro:
-      'Trabalhos acadêmicos e projetos pessoais. Os cases reais estão na página de experiências.',
+    projectsIntro: 'Trabalhos acadêmicos e projetos pessoais.',
     repository: 'Acessar repositório',
     projectNote: 'Observação',
     contactTitle: 'Contato',
@@ -114,16 +109,12 @@ export const ui = {
     confidentiality: 'Confidentiality',
     confidentialityText:
       'This case includes only an anonymized description. No customer data, proprietary code or internal details are disclosed. Estimates and projections are clearly labeled.',
-    educationTitle: 'Education',
-    educationIntro: 'Degree studies, courses and certifications in data.',
     academic: 'Academic education',
     inProgress: 'In progress',
     courses: 'Courses and certifications',
-    coursesIntro:
-      'Selected courses in data, technology and strategy. Cards link to the LinkedIn certificates section.',
-    viewCertificates: 'View certificates on LinkedIn',
+    viewCertificates: 'View certification on LinkedIn',
     projectsTitle: 'Projects',
-    projectsIntro: 'Academic and personal projects. Real case studies are on the experience page.',
+    projectsIntro: 'Academic and personal projects.',
     repository: 'View repository',
     projectNote: 'Note',
     contactTitle: 'Contact',
