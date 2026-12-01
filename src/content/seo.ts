@@ -51,7 +51,7 @@ export function pageMetadata(view: SeoView, locale: Locale): Metadata {
       type: 'website',
       images: [
         {
-          url: `${origin}/og-image.png`,
+          url: `${origin}/og-home.png`,
           width: 1200,
           height: 630,
           alt: 'Sabrina Yokoyama, Data Analyst & Business Intelligence',
@@ -62,7 +62,7 @@ export function pageMetadata(view: SeoView, locale: Locale): Metadata {
       card: 'summary_large_image',
       title,
       description,
-      images: [`${origin}/og-image.png`],
+      images: [`${origin}/og-home.png`],
     },
   };
 }
@@ -80,6 +80,6 @@ export function caseMetadata(slug: string, locale: Locale): Metadata {
       canonical,
       languages: { 'pt-BR': `${origin}${path}`, en: `${origin}/en${path}` },
     },
-    openGraph: { title, description, url: canonical, images: [`${origin}/og-image.png`] },
+    openGraph: { title, description, url: canonical, images: [`${origin}/og-home.png`] },
   };
 }

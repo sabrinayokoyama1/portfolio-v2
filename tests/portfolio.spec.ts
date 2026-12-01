@@ -22,6 +22,13 @@ test('every route opens directly in Portuguese and English', async ({ page }) =>
   }
 });
 
+test('social preview uses the current homepage image', async ({ page }) => {
+  await page.goto('/');
+  const previewImage = 'https://sabrina-yokoyama.vercel.app/og-home.png';
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', previewImage);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', previewImage);
+});
+
 test('language and theme switches persist after refresh and navigation', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /Switch to English/ }).click();
